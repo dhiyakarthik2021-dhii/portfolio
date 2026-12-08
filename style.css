@@ -1,0 +1,134 @@
+/* Basic Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header Design */
+
+header {
+    background-color: #5b9291;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+header h3 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 8px;
+    font-size: 20px;
+}
+
+/* Main Container */
+
+.container {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    max-width: 1100px;
+    margin: auto;
+    min-height: 700px;
+}
+
+/* Left Section */
+
+.left {
+    background-color: #d6d6d6;
+    padding: 45px 35px;
+}
+
+.left section {
+    margin-bottom: 65px;
+}
+
+.left h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.left p {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+/* Right Section */
+
+.right {
+    background-color: white;
+    padding: 45px 35px;
+}
+
+.right section {
+    margin-bottom: 40px;
+}
+
+.right h2 {
+    color: #333;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.right h2::first-letter {
+    color: #5b9291;
+}
+
+.right p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #211718;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 45px 10px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .left,
+    .right {
+        padding: 30px 25px;
+    }
+
+    .left section {
+        margin-bottom: 35px;
+    }
+
+    .right section {
+        margin-bottom: 30px;
+    }
+}
