@@ -1,24 +1,99 @@
-on:
-  push:
-    branches: [ main ]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhiya Karthik - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+<body>
 
-      - name: Deploy to EC2 via SSH
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            cd /home/ubuntu/portfolio
-            git pull origin main
-            docker build -t portfolio-img .
-            docker stop portfolio-container || true
-            docker rm portfolio-container || true
-            docker run -d -p 5000:80 
+    <header>
+        <h1>DHIYA KARTHIK K</h1>
+        <h3>Student</h3>
+    </header>
+
+    <main class="container">
+
+        <!-- LEFT SECTION -->
+        <aside class="left">
+
+            <section>
+                <h2>ABOUT ME</h2>
+                <p>
+                    I am a student of B.Sc. Artificial Intelligence
+                    and Machine Learning at CMS College of Science
+                    and Commerce. I am a hardworking and motivated
+                    individual with good communication and teamwork
+                    skills, eager to learn new technologies and
+                    build a successful career.
+                </p>
+            </section>
+
+            <section>
+                <h2>CONTACT ME</h2>
+
+                <p>☎ 9544694384</p>
+                <p>✉ dhiyakarthik2021@gmail.com</p>
+                <p>📍 Coimbatore, Tamil Nadu</p>
+            </section>
+
+        </aside>
+
+        <!-- RIGHT SECTION -->
+        <div class="right">
+
+            <section>
+                <h2>❯ EDUCATION</h2>
+
+                <p>
+                    <strong>B.Sc. Artificial Intelligence
+                    and Machine Learning</strong><br>
+                    CMS College of Science and Commerce,
+                    Coimbatore - Expected 2028
+                </p>
+
+                <p>
+                    <strong>Higher Secondary (HSC)</strong><br>
+                    Pioneer Mills Higher Secondary School, 2025
+                </p>
+
+                <p>
+                    <strong>SSLC</strong><br>
+                    Sri Saraswati Vidhyalaya Matric School, 2023
+                </p>
+            </section>
+
+            <section>
+                <h2>❯ LANGUAGE</h2>
+                <p>English</p>
+                <p>Tamil</p>
+                <p>Malayalam</p>
+            </section>
+
+            <section>
+                <h2>❯ SKILLS</h2>
+                <p>Communication Skills</p>
+                <p>Leadership</p>
+                <p>Team Work</p>
+            </section>
+
+            <section>
+                <h2>❯ DECLARATION</h2>
+                <p>
+                    I hereby declare that the information
+                    provided is true to the best of my knowledge.
+                </p>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Dhiya Karthik K | My Portfolio</p>
+    </footer>
+
+</body>
+</html> 
