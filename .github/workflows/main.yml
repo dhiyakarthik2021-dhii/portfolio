@@ -1,11 +1,9 @@
-
 name: Deploy Portfolio to EC2
 
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
@@ -22,7 +20,7 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "index.html,style.css,Dockerfile,assests/"
+          source: "index.html,style.css,Dockerfile,assets/"
           target: "/home/ubuntu/portfolio"
           overwrite: true
 
@@ -32,9 +30,9 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "index.html,style.css,Dockerfile,assests/"
-          target: "/home/ubuntu/portfolio"
           script: |
+            set -e
+
             cd /home/ubuntu/portfolio
 
             sudo docker build -t portfolio .
