@@ -22,7 +22,7 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "./*"
+          source: "index.html,style.css,Dockerfile,assests/"
           target: "/home/ubuntu/portfolio"
           overwrite: true
 
@@ -32,6 +32,8 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          source: "index.html,style.css,Dockerfile,assests/"
+          target: "/home/ubuntu/portfolio"
           script: |
             cd /home/ec2-user/portfolio
 
