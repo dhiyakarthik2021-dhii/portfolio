@@ -35,7 +35,7 @@ jobs:
           source: "index.html,style.css,Dockerfile,assests/"
           target: "/home/ubuntu/portfolio"
           script: |
-            cd /home/ec2-user/portfolio
+            cd /home/ubuntu/portfolio
 
             sudo docker build -t portfolio .
 
