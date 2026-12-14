@@ -23,7 +23,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "./*"
-          target: "/home/ec2-user/portfolio"
+          target: "/home/ubuntu/portfolio"
           overwrite: true
 
       - name: Build and deploy Docker container
