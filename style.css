@@ -1,134 +1,264 @@
-/* Basic Settings */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
-    color: #333;
-    line-height: 1.6;
+    color: white;
+    background: #080d18;
 }
 
-/* Header Design */
+/* FULL PAGE BACKGROUND PHOTO */
+
+.background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+
+    background-image: url("assets/profile.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -2;
+}
+
+/* DARK OVERLAY */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 9, 20, 0.78);
+    z-index: -1;
+}
+
+/* NAVIGATION */
 
 header {
-    background-color: #5b9291;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 15, 30, 0.75);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo span,
+.heading span,
+.home-content span {
+    color: #00d9ff;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar ul a {
+    text-decoration: none;
     color: white;
-    text-align: center;
-    padding: 65px 20px;
+    transition: 0.3s;
 }
 
-header h1 {
-    font-size: 38px;
+.navbar ul a:hover {
+    color: #00d9ff;
+}
+
+/* HOME */
+
+.home {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+}
+
+.home-content {
+    max-width: 750px;
+}
+
+.home-content h3 {
+    color: #00d9ff;
     letter-spacing: 3px;
+    font-size: 16px;
 }
 
-header h3 {
-    font-family: Georgia, serif;
-    font-style: italic;
-    margin-top: 8px;
-    font-size: 20px;
+.home-content h1 {
+    font-size: 48px;
+    margin: 20px 0;
 }
 
-/* Main Container */
-
-.container {
-    display: grid;
-    grid-template-columns: 42% 58%;
-    max-width: 1100px;
-    margin: auto;
-    min-height: 700px;
-}
-
-/* Left Section */
-
-.left {
-    background-color: #d6d6d6;
-    padding: 45px 35px;
-}
-
-.left section {
-    margin-bottom: 65px;
-}
-
-.left h2 {
-    font-size: 19px;
-    letter-spacing: 2px;
+.home-content h2 {
+    font-size: 23px;
+    color: #d1e6f5;
     margin-bottom: 20px;
 }
 
-.left p {
-    font-family: Georgia, serif;
-    font-size: 15px;
-    margin-bottom: 10px;
+.home-content p {
+    color: #e0e8f0;
+    line-height: 1.9;
+    font-size: 16px;
 }
 
-/* Right Section */
-
-.right {
-    background-color: white;
-    padding: 45px 35px;
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+    background: #00d9ff;
+    color: #06111d;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
-.right section {
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 80px 10%;
+    scroll-margin-top: 75px;
+}
+
+.heading {
+    text-align: center;
+    font-size: 36px;
     margin-bottom: 40px;
 }
 
-.right h2 {
-    color: #333;
-    font-size: 19px;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
+/* GLASS EFFECT BOXES */
+
+.glass-box,
+.glass-card {
+    background: rgba(15, 27, 46, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
 }
 
-.right h2::first-letter {
-    color: #5b9291;
+.glass-box p {
+    color: #e0e8f0;
+    text-align: center;
+    line-height: 2;
 }
 
-.right p {
-    font-size: 14px;
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.glass-card {
+    transition: 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    border-color: #00d9ff;
+}
+
+.glass-card h3 {
+    color: #00d9ff;
+    margin-bottom: 15px;
+}
+
+.glass-card h4 {
     margin-bottom: 12px;
 }
 
-/* Footer */
-
-footer {
-    background-color: #211718;
-    color: white;
-    text-align: center;
-    padding: 20px;
+.glass-card p,
+.glass-card li {
+    color: #e0e8f0;
+    line-height: 2;
 }
 
-/* Mobile Responsive Design */
+.glass-card ul {
+    padding-left: 22px;
+}
 
-@media (max-width: 650px) {
+/* CONTACT */
 
-    header {
-        padding: 45px 10px;
+.glass-box a {
+    color: #00d9ff;
+    text-decoration: none;
+}
+
+.glass-box p {
+    margin: 8px 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: rgba(5, 10, 20, 0.85);
+    padding: 25px;
+    text-align: center;
+    color: #b7c5d5;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
     }
 
-    header h1 {
-        font-size: 26px;
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
     }
 
-    .container {
+    .home {
+        text-align: center;
+        justify-content: center;
+        min-height: 85vh;
+    }
+
+    .home-content h1 {
+        font-size: 34px;
+    }
+
+    .home-content h2 {
+        font-size: 19px;
+    }
+
+    .cards {
         grid-template-columns: 1fr;
     }
 
-    .left,
-    .right {
-        padding: 30px 25px;
+    .section {
+        padding: 60px 7%;
     }
 
-    .left section {
-        margin-bottom: 35px;
-    }
-
-    .right section {
-        margin-bottom: 30px;
+    .heading {
+        font-size: 30px;
     }
 }
