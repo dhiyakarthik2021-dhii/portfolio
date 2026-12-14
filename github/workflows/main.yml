@@ -1,26 +1,47 @@
-name: Deploy Static Portfolio to EC2
+
+name: Deploy Portfolio to EC2
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
 
-      - name: Deploy to EC2 via SSH
-        uses: appleboy/ssh-action@master
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Copy portfolio files to EC2
+        uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "./*"
+          target: "/home/ec2-user/portfolio"
+          overwrite: true
+
+      - name: Build and deploy Docker container
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd /home/ubuntu/portfolio
-            git pull origin main
-            docker build -t portfolio-img .
-            docker stop portfolio-container || true
-            docker rm portfolio-container || true
-            docker run -d -p 5000:80 --name portfolio-container portfolio-img
+            cd /home/ec2-user/portfolio
+
+            sudo docker build -t portfolio .
+
+            sudo docker stop portfolio || true
+            sudo docker rm portfolio || true
+
+            sudo docker run -d \
+              --name portfolio \
+              --restart unless-stopped \
+              -p 80:80 \
+              portfolio
